@@ -2,7 +2,7 @@ from typing import Any, Dict, List
 
 from fastapi import APIRouter, HTTPException, Request
 
-from app.schemas.Task import TaskCreate
+from app.schemas.Task import TaskCreate, TaskUpdate
 # your routes
 router = APIRouter()
 
@@ -55,7 +55,20 @@ async def add_task(task: TaskCreate):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Internal error {e}")
 
-@router.delete("/{task_id}")    
+
+@router.put("/{task_id}", status_code=201)
+async def update_task(task_id: int, task: TaskUpdate):
+    try:
+        for t in tasks:
+            if t.get("id") == task_id:
+                t["title"] = task.title
+                return t
+        raise HTTPException(status_code=404, detail="Task not found")
+    except Exception as e:
+        raise HTTPException(
+            status_code=500, detail="Internal Error updating full task")
+
+@router.delete("/{task_id}")
 async def delete_task(task_id: int):
     try:
         global tasks
@@ -64,5 +77,6 @@ async def delete_task(task_id: int):
         if len(tasks) == original_length:
             raise HTTPException(status_code=404, detail="Task not found")
         return {"message": "Task deleted"}
-    except Exception as e :
-        raise HTTPException(status_code=500, detail="Internal Error Delete a task")
+    except Exception as e:
+        raise HTTPException(
+            status_code=500, detail="Internal Error Delete a task")
