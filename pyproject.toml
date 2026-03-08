@@ -1,0 +1,15 @@
+[project]
+name = "taskmaster"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "asyncpg>=0.31.0",
+    "fastapi>=0.134.0",
+    "fastapi-cli>=0.0.24",
+    "psycopg2-binary>=2.9.11",
+    "sqlalchemy[asyncio]>=2.0.47",
+    "sqlmodel>=0.0.37",
+    "uvicorn>=0.41.0",
+]

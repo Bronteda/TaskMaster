@@ -1,0 +1,7 @@
+main.py
+pyproject.toml
+taskmaster.egg-info/PKG-INFO
+taskmaster.egg-info/SOURCES.txt
+taskmaster.egg-info/dependency_links.txt
+taskmaster.egg-info/requires.txt
+taskmaster.egg-info/top_level.txt

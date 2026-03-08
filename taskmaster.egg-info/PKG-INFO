@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: taskmaster
+Version: 0.1.0
+Summary: Add your description here
+Requires-Python: >=3.14
+Description-Content-Type: text/markdown
+Requires-Dist: asyncpg>=0.31.0
+Requires-Dist: fastapi>=0.134.0
+Requires-Dist: fastapi-cli>=0.0.24
+Requires-Dist: psycopg2-binary>=2.9.11
+Requires-Dist: sqlalchemy[asyncio]>=2.0.47
+Requires-Dist: uvicorn>=0.41.0
