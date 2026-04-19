@@ -2,7 +2,7 @@ from typing import Any, Dict, List
 
 from fastapi import APIRouter, HTTPException, Request
 
-from app.schemas.Task import TaskCreate, TaskUpdate
+from app.schemas.task import TaskCreate, TaskUpdate
 # your routes
 router = APIRouter()
 
